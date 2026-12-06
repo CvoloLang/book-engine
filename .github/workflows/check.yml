@@ -130,6 +130,12 @@ jobs:
           npm install --offline --ignore-scripts --no-audit --no-fund --save-dev "$RUNNER_TEMP/book-release/cvolo-book-engine-0.1.0.tgz"
           npm run build
           test -s .book-engine/0.1.0/build/en/main/docs/guide/welcome/index.html
+          BASE_PATH=/docs-preview npm run build
+          output="$(npx --no-install book output .)"
+          test "$output" = "$RUNNER_TEMP/minimal-project/.book-engine/0.1.0/build"
+          grep -q '/docs-preview/_app/' "$output/index.html"
+          grep -q '/docs-preview/book-assets/main/en/guide/sample.png' "$output/en/main/docs/guide/compatibility/index.html"
+          test -s "$output/book-assets/main/en/guide/sample.png"
           cd "$RUNNER_TEMP/engine-consumer"
           mkdir -p "$project/src/content/main/en/guide/.obsidian"
           printf '{}' > "$project/src/content/main/en/guide/.obsidian/app.json"
