@@ -32,3 +32,7 @@ Book now uses Visuals and CVIS 0.2.2, lodash-es 4.18.1, Vite 7.3.8, SvelteKit 2.
 ## Distribution
 
 Use the book-template artifact from a successful branch CI run. It contains a clean starter ZIP and a Book Core npm tarball. The preview release workflow publishes book-starter.zip, the core npm tarball and SHA256SUMS after all checks succeed. Stable promotion requires manual acceptance and review of remaining advisories.
+
+## Managed engine acceptance
+
+CI 47671748285 passed the managed build, preview, two-version upgrade, minimal project and migration scenarios. Windows standalone production build was manually verified; managed Windows commands still need manual acceptance. CI 47677660646 failed the prefixed Pages resource check and Chromium navigation probe. Do not publish until these checks pass. The navigation test must distinguish a click before hydration from a reload after hydration; both cold-start responsiveness and production navigation remain acceptance concerns.
