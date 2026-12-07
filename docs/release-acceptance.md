@@ -11,13 +11,13 @@ Unsupported Obsidian-specific features include block references, note transclusi
 ## Release checks
 
 - Core API and CLI install from a local tarball outside the repository.
-- Main documentation validation, build and diagram tests pass.
+- Book Engine demo documentation validation, build and diagram tests pass.
 - Chromium, Firefox and WebKit pass.
 - Standalone template builds with no dependency on the Cvolo articles.
 - Published HTML contains the shared compatibility fixture and its image.
 - Review dependency audit and record unresolved advisories before tagging a stable release.
 - Manually open the starter in Obsidian and verify the shared note.
-- Verify the clean starter ZIP and core tarball are available as release assets.
+- Verify the clean starter ZIP, Book Core tarball, Book Engine tarball and SHA256SUMS are available as release assets.
 
 ## Dependency audit
 
@@ -43,4 +43,8 @@ CI 47774569418 passed all required checks including Windows managed build. Manua
 
 ## Independent engine repository
 
-CI 47812702377 in CvoloLang/book-engine passed the standalone demo build, full regression suite, three browser engines and Windows managed build after replacing the Cvolo site. The original articles and example sources remain in CvoloLang/book and archive/book-source; the regression corpus is kept under scripts/fixtures/site. The independent engine preview has not yet been published.
+CI 47812702377 in CvoloLang/book-engine passed the standalone demo build, full regression suite, three browser engines and Windows managed build after replacing the Cvolo site. The original articles and example sources remain in CvoloLang/book and archive/book-source; the regression corpus is kept under scripts/fixtures/site. CI 47815832689 also passed after removing the legacy example exports. The independent engine preview has not yet been published.
+
+## Preview promotion
+
+Publish 0.1.0 from a release/v0.1.0 branch in this repository only, after the required checks succeed. The release workflow publishes immutable tarballs as GitHub release assets. Do not publish the same version again with different contents. The Cvolo documentation repository will consume the released engine; it must not be modified to remove its host until the managed build and prefixed deployment output have been verified against its actual content.
