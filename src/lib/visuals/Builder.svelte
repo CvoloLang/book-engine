@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, normalizeUiLocale, type TranslationKey } from '$lib/i18n';
+  import { t, diagramLocale, type TranslationKey } from '$lib/i18n';
   import { ChevronRight, Box, Layers, Plus, Trash2, Lock, Info, SlidersHorizontal } from '@lucide/svelte';
   import { parseDiagramDocument, type DiagramFormat } from '../../../scripts/lib/diagram-formats.ts';
   import { renderDiagramFigure } from '@cvolo/visuals';
@@ -35,7 +35,7 @@
         if (updated) nextPath = updated;
       });
       // Check the exact same authored model before replacing any draft.
-      renderDiagramFigure(JSON.stringify(parseDiagramDocument(next, format)), normalizeUiLocale(locale), 'builder');
+      renderDiagramFigure(JSON.stringify(parseDiagramDocument(next, format)), diagramLocale(locale), 'builder');
       onChange(next);
       selected = nextPath;
     } catch (cause) {

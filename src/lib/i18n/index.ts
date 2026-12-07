@@ -1,4 +1,5 @@
 import i18next from 'i18next';
+import type { DiagramLocale, DiagramMessages } from '@cvolo/visuals';
 import siteConfig from '$lib/generated/site-config.json';
 import en from './messages/en.json';
 import ru from './messages/ru.json';
@@ -16,9 +17,12 @@ export type UiLocale = keyof typeof builtIn;
 export type TranslationKey = keyof typeof en;
 export type TranslationOptions = Record<string, string | number | boolean>;
 
-// Visuals currently exposes two built-in interface locales.
-export function normalizeUiLocale(locale: string | null | undefined): UiLocale {
-  return locale === 'ru' ? 'ru' : 'en';
+/** Project diagram translations share the interface dictionary, under visuals.*. */
+export function diagramLocale(locale: string): DiagramLocale {
+  const messages = Object.fromEntries(Object.entries(overrides[locale] ?? {})
+    .filter(([key]) => key.startsWith('visuals.'))
+    .map(([key, value]) => [key.slice('visuals.'.length), value])) as Partial<DiagramMessages>;
+  return { locale, messages };
 }
 
 const fallbackLocale = siteConfig.site.defaultLanguage;

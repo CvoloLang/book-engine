@@ -11,6 +11,7 @@ import anchorsData from '$lib/generated/anchors.json';
 import siteConfigData from '$lib/generated/site-config.json';
 import { escapeHtml, highlightCode } from './highlighter.server';
 import { renderDiagramFigure } from '@cvolo/visuals';
+import { diagramLocale } from '$lib/i18n';
 
 const sourceLinks = sourceLinksData as unknown as Record<string, Record<string, string>>;
 const anchors = anchorsData as unknown as Record<string, Record<string, Record<string, string>>>;
@@ -1139,7 +1140,7 @@ export async function renderMarkdown(markdown: string, currentSlug: string, sour
     if (block.kind === 'diagram') {
       try {
         const prepared = await prepareDiagram(block.code, block.diagramFormat);
-        rendered.set(block.id, { html: renderDiagramFigure(prepared, contextKey.split('/').at(-1) === 'ru' ? 'ru' : 'en', block.id, block.code, block.diagramFormat), language: 'diagram' });
+        rendered.set(block.id, { html: renderDiagramFigure(prepared, diagramLocale(contextKey.split('/').at(-1) ?? 'en'), block.id, block.code, block.diagramFormat), language: 'diagram' });
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         throw new Error(`${sourcePath}:${block.sourceLine + 1}: ${message}`);

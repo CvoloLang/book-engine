@@ -85,4 +85,6 @@ For example, `config/locales/de.json`:
 Project messages override built-in messages. Missing entries use the built-in
 English catalog (or Russian for the Russian locale). The dictionaries travel
 with the project configuration and are read during content generation.
-Visuals' own controls still use its supported English/Russian locales.
+Visuals controls use the same dictionary with the `visuals.` prefix, for example
+`"visuals.viewSource": "Quelltext"` or `"visuals.reset": "Zurücksetzen"`.
+Unknown keys are ignored by the renderer; missing entries retain its built-in defaults.

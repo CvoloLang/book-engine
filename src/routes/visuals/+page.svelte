@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, normalizeUiLocale } from '$lib/i18n';
+  import { t, diagramLocale } from '$lib/i18n';
   import { onMount } from 'svelte';
   import Builder from '$lib/visuals/Builder.svelte';
   import SourceEditor from '$lib/visuals/SourceEditor.svelte';
@@ -93,7 +93,7 @@
         if (cancelled) return;
         // The figure renderer validates defaults, finite choices, styles,
         // expressions, geometry and actions before returning safe markup.
-        const html = renderDiagramFigure(normalized, normalizeUiLocale(language), 'playground', source, syntax);
+        const html = renderDiagramFigure(normalized, diagramLocale(language), 'playground', source, syntax);
         host.innerHTML = html;
         error = '';
         valid = true;
