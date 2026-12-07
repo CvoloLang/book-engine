@@ -29,7 +29,7 @@ async function* markdownFiles(directory) {
 test('all authored diagram fences match the schema and runtime in both locales', async () => {
   let count = 0;
   const failures = [];
-  for await (const file of markdownFiles(new URL('../../fixtures/content/', import.meta.url))) {
+  for await (const file of markdownFiles(new URL('../../fixtures/site/src/content/', import.meta.url))) {
     for (const block of extractVisualBlocks(await readFile(file, 'utf8'))) {
       if (block.kind !== 'diagram') continue;
       const location = file.pathname + ':' + block.line;
