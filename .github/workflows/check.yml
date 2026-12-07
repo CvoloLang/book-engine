@@ -90,7 +90,7 @@ jobs:
           node scripts/package-book-engine.mjs "$RUNNER_TEMP/book-release"
           mkdir "$RUNNER_TEMP/engine-consumer"
           cd "$RUNNER_TEMP/engine-consumer"
-          npm install --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/book-release/cvolo-book-engine-0.1.0.tgz"
+          npm install --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/book-release/cvolo-book-engine-0.1.1.tgz"
           npx --no-install book init "$RUNNER_TEMP/engine-project"
           if npx --no-install book init "$RUNNER_TEMP/engine-project"; then
             echo "Engine init unexpectedly accepted a nonempty destination"
@@ -98,33 +98,33 @@ jobs:
           fi
           npx --no-install book prepare "$RUNNER_TEMP/engine-project"
           npx --no-install book prepare "$RUNNER_TEMP/engine-project"
-          test -f "$RUNNER_TEMP/engine-project/.book-engine/0.1.0/.book-managed"
-          test ! -e "$RUNNER_TEMP/engine-project/.book-engine/0.1.0/src/content"
-          test ! -e "$RUNNER_TEMP/engine-project/.book-engine/0.1.0/config"
+          test -f "$RUNNER_TEMP/engine-project/.book-engine/0.1.1/.book-managed"
+          test ! -e "$RUNNER_TEMP/engine-project/.book-engine/0.1.1/src/content"
+          test ! -e "$RUNNER_TEMP/engine-project/.book-engine/0.1.1/config"
           test -f "$RUNNER_TEMP/engine-project/src/content/main/en/guide/welcome.md"
           printf "\\nManaged host acceptance marker.\\n" >> "$RUNNER_TEMP/engine-project/src/content/main/en/guide/welcome.md"
           mkdir -p "$RUNNER_TEMP/engine-project/static/custom"
           printf "Project asset" > "$RUNNER_TEMP/engine-project/static/custom/asset.txt"
           printf "Invalid generated index" > "$RUNNER_TEMP/engine-project/static/search-index.json"
           npx --no-install book build "$RUNNER_TEMP/engine-project"
-          grep -qx "Project asset" "$RUNNER_TEMP/engine-project/.book-engine/0.1.0/build/custom/asset.txt"
+          grep -qx "Project asset" "$RUNNER_TEMP/engine-project/.book-engine/0.1.1/build/custom/asset.txt"
           grep -qx "Invalid generated index" "$RUNNER_TEMP/engine-project/static/search-index.json"
-          node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$RUNNER_TEMP/engine-project/.book-engine/0.1.0/build/search-index.json"
-          grep -q "Managed host acceptance marker" "$RUNNER_TEMP/engine-project/.book-engine/0.1.0/build/en/main/docs/guide/welcome/index.html"
+          node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$RUNNER_TEMP/engine-project/.book-engine/0.1.1/build/search-index.json"
+          grep -q "Managed host acceptance marker" "$RUNNER_TEMP/engine-project/.book-engine/0.1.1/build/en/main/docs/guide/welcome/index.html"
           timeout 60s bash -c 'npx --no-install book preview "$RUNNER_TEMP/engine-project" & server=$!; trap "kill $server 2>/dev/null || true" EXIT; until curl -fsS http://localhost:4173/en/main/docs/guide/welcome/ > /tmp/book-preview.html; do sleep 1; done; grep -q "Managed host acceptance marker" /tmp/book-preview.html'
           # Install a second version of the same engine and verify that project data survives.
           project="$RUNNER_TEMP/engine-project"
           (cd "$project" && find src/content config static -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/project-before.sha256"
           cd "$GITHUB_WORKSPACE"
-          node scripts/package-book-engine.mjs "$RUNNER_TEMP/engine-upgrade" 0.1.1-test
+          node scripts/package-book-engine.mjs "$RUNNER_TEMP/engine-upgrade" 0.1.2-test
           cd "$RUNNER_TEMP/engine-consumer"
-          npm install --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/engine-upgrade/cvolo-book-engine-0.1.1-test.tgz"
+          npm install --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/engine-upgrade/cvolo-book-engine-0.1.2-test.tgz"
           npx --no-install book prepare "$project"
-          test "$(cat "$project/.book-engine/0.1.1-test/.book-managed")" = "0.1.1-test"
-          test "$(cat "$project/.book-engine/0.1.0/.book-managed")" = "0.1.0"
+          test "$(cat "$project/.book-engine/0.1.2-test/.book-managed")" = "0.1.2-test"
+          test "$(cat "$project/.book-engine/0.1.1/.book-managed")" = "0.1.1"
           npx --no-install book build "$project"
-          grep -q "Managed host acceptance marker" "$project/.book-engine/0.1.1-test/build/en/main/docs/guide/welcome/index.html"
-          grep -qx "Project asset" "$project/.book-engine/0.1.1-test/build/custom/asset.txt"
+          grep -q "Managed host acceptance marker" "$project/.book-engine/0.1.2-test/build/en/main/docs/guide/welcome/index.html"
+          grep -qx "Project asset" "$project/.book-engine/0.1.2-test/build/custom/asset.txt"
           (cd "$project" && sha256sum -c "$RUNNER_TEMP/project-before.sha256")
           (cd "$project" && find src/content config static -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/project-after.sha256"
           cmp "$RUNNER_TEMP/project-before.sha256" "$RUNNER_TEMP/project-after.sha256"
@@ -133,19 +133,19 @@ jobs:
           test ! -e vite.config.ts
           test ! -e src/routes
           test -f src/content/main/en/guide/welcome.md
-          npm install --offline --ignore-scripts --no-audit --no-fund --save-dev "$RUNNER_TEMP/book-release/cvolo-book-engine-0.1.0.tgz"
+          npm install --offline --ignore-scripts --no-audit --no-fund --save-dev "$RUNNER_TEMP/book-release/cvolo-book-engine-0.1.1.tgz"
           npm run build
-          test -s .book-engine/0.1.0/build/en/main/docs/guide/welcome/index.html
+          test -s .book-engine/0.1.1/build/en/main/docs/guide/welcome/index.html
           mkdir -p static/custom
           printf 'Temporary asset' > static/custom/temporary.txt
           npm run build
-          test -s .book-engine/0.1.0/build/custom/temporary.txt
+          test -s .book-engine/0.1.1/build/custom/temporary.txt
           rm -r static
           BASE_PATH=/docs-preview npm run build
-          test ! -e .book-engine/0.1.0/build/custom/temporary.txt
+          test ! -e .book-engine/0.1.1/build/custom/temporary.txt
           test ! -e static
           output="$(npx --no-install book output .)"
-          test "$output" = "$RUNNER_TEMP/minimal-project/.book-engine/0.1.0/build"
+          test "$output" = "$RUNNER_TEMP/minimal-project/.book-engine/0.1.1/build"
           node --input-type=module - "$output" <<'NODE'
           import { readFileSync, existsSync } from 'node:fs';
           import path from 'node:path';
@@ -178,7 +178,7 @@ jobs:
           cmp "$project/static/custom/asset.txt" "$migrated/static/custom/asset.txt"
           if npx --no-install book migrate "$project" "$migrated"; then exit 1; fi
           npx --no-install book build "$migrated"
-          grep -q "Managed host acceptance marker" "$migrated/.book-engine/0.1.1-test/build/en/main/docs/guide/welcome/index.html"
+          grep -q "Managed host acceptance marker" "$migrated/.book-engine/0.1.2-test/build/en/main/docs/guide/welcome/index.html"
           cd "$project"
           npm ci
           npm run build
@@ -204,7 +204,7 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $true
           $output = Join-Path $env:RUNNER_TEMP 'engine-package'
           node scripts/package-book-engine.mjs $output
-          $package = Join-Path $output 'cvolo-book-engine-0.1.0.tgz'
+          $package = Join-Path $output 'cvolo-book-engine-0.1.1.tgz'
           $consumer = Join-Path $env:RUNNER_TEMP 'engine-consumer'
           New-Item -ItemType Directory $consumer | Out-Null
           Set-Location $consumer

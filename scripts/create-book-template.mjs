@@ -41,7 +41,6 @@ export async function createTemplate(destination) {
 
   const pkg = JSON.parse(await readFile(path.join(target, 'package.json'), 'utf8'));
   pkg.name = 'book-project';
-  pkg.version = '0.1.0';
   pkg.scripts = {
     'docs:build': pkg.scripts['docs:build'],
     'docs:verify': pkg.scripts['docs:verify'],

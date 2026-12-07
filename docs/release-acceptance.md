@@ -48,3 +48,7 @@ CI 47812702377 in CvoloLang/book-engine passed the standalone demo build, full r
 ## Preview promotion
 
 Publish 0.1.0 from a release/v0.1.0 branch in this repository only, after the required checks succeed. The release workflow publishes immutable tarballs as GitHub release assets. Do not publish the same version again with different contents. The Cvolo documentation repository will consume the released engine; it must not be modified to remove its host until the managed build and prefixed deployment output have been verified against its actual content.
+
+## 0.1.1 preview
+
+Includes Visuals/CVIS 0.2.3, project-owned interface dictionaries, localized diagram controls and explicit opt-out from complete article translation coverage. CI 47877410742 passed the full browser matrix, checks, template and managed Windows jobs. Existing security and manual acceptance limitations remain; publish only after the versioned release workflow succeeds.

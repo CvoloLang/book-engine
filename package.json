@@ -1,7 +1,7 @@
 {
   "name": "cvolo-docs",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "scripts": {
     "book:core:test": "node --test scripts/tests/book-core.test.mjs",
