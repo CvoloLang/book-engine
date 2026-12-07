@@ -27,6 +27,26 @@ export async function buildContent({ root, contentDir = path.join(root, 'src', '
     defaultLanguage = String(book.default_language ?? configuredLanguages[0]?.id ?? 'en');
     defaultVersion = String(versionsFile.default ?? book.default_version ?? configuredVersions[0]?.id ?? 'main');
 
+    const translations = Object.create(null);
+    for (const language of configuredLanguages) {
+      const id = String(language.id);
+      if (!/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(id)) throw new Error('Invalid language identifier: ' + id);
+      const file = path.join(root, 'config', 'locales', id + '.json');
+      let source;
+      try {
+        source = await readFile(file, 'utf8');
+      } catch (error) {
+        if (error?.code === 'ENOENT') continue;
+        throw error;
+      }
+      const messages = JSON.parse(source);
+      if (!messages || typeof messages !== 'object' || Array.isArray(messages) ||
+          Object.values(messages).some(value => typeof value !== 'string')) {
+        throw new Error('Expected a flat string translation dictionary: ' + file);
+      }
+      translations[id] = messages;
+    }
+
     groupInfo = {};
     for (const language of configuredLanguages) {
       const lang = String(language.id);
@@ -77,6 +97,7 @@ export async function buildContent({ root, contentDir = path.join(root, 'src', '
         label: String(version.label ?? version.id),
         description: String(version.description ?? '')
       })),
+      translations,
       goToDefinitionSource,
       githubLinks: (book.github_links ?? []).map((link) => ({
         id: String(link.id ?? ''),

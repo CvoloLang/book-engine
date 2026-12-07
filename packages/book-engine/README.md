@@ -66,3 +66,23 @@ jobs:
       - uses: actions/deploy-pages@v4
         id: deployment
 ```
+
+### Project interface translations
+
+Declare documentation languages in `config/book.toml` using `[[languages]]`.
+Add optional flat JSON dictionaries in `config/locales/<language-id>.json`.
+Keys match the engine's English message catalog (`src/lib/i18n/messages/en.json`).
+For example, `config/locales/de.json`:
+
+```json
+{
+  "common.docs": "Dokumentation",
+  "common.searchDocs": "Dokumentation durchsuchen",
+  "playground.preview": "Vorschau"
+}
+```
+
+Project messages override built-in messages. Missing entries use the built-in
+English catalog (or Russian for the Russian locale). The dictionaries travel
+with the project configuration and are read during content generation.
+Visuals' own controls still use its supported English/Russian locales.

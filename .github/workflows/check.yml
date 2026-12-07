@@ -2,7 +2,7 @@ name: Check Book Engine
 
 on:
   push:
-    branches: [main, feature/import-engine, 'release/v*']
+    branches: [main, history/clean-engine, 'release/v*']
     tags: ['v*']
   pull_request:
 

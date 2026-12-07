@@ -220,7 +220,7 @@
           {:else}
           <button type="button" class="tool icon-tool" data-playground-convert onclick={() => convert()} title={t(locale, 'playground.convertToFormat', { format: format === 'json' ? 'TOML' : 'JSON' })} aria-label={t(locale, 'playground.convertFormat')}><ArrowLeftRight class="size-4" /></button>
           {/if}
-          {#if format === 'json' || format === 'cvis'}<button type="button" class="tool icon-tool" onclick={() => sourceEditor?.formatSource()} title={t(locale, 'playground.formatSource')} aria-label="Format source"><Braces class="size-4" /></button>{/if}
+          {#if format === 'json' || format === 'cvis'}<button type="button" class="tool icon-tool" onclick={() => sourceEditor?.formatSource()} title={t(locale, 'playground.formatSource')} aria-label={t(locale, 'playground.formatSource')}><Braces class="size-4" /></button>{/if}
           <button type="button" class="tool icon-tool" data-playground-copy onclick={copyMarkdown} title={t(locale, 'playground.copyMarkdown')} aria-label={t(locale, 'playground.copyMarkdown')}><Copy class="size-4" /></button>
         </div>
       </div>

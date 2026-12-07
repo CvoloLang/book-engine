@@ -83,3 +83,17 @@ test('packed core installs and builds outside the repository', async t => {
   assert.throws(() => execFileSync(process.execPath, [cli, 'invalid'], { cwd: options.root, stdio: 'pipe' }), error => error.status === 1);
   assert.equal(JSON.parse(await readFile(path.join(options.generatedDir, 'site-config.json'), 'utf8')).site.title, 'External');
 });
+
+test('project locale dictionaries are isolated and validated', async t => {
+  const a = await project(t, 'Atlas', 'de', 'main', 'guide');
+  const b = await project(t, 'Orion', 'de', 'main', 'guide');
+  const file = path.join(a.root, 'config', 'locales', 'de.json');
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, JSON.stringify({ 'common.docs': 'Dokumentation', 'playground.preview': 'Vorschau' }));
+  await Promise.all([buildContent(a), buildContent(b)]);
+  const read = async options => JSON.parse(await readFile(path.join(options.generatedDir, 'site-config.json'), 'utf8'));
+  assert.deepEqual((await read(a)).translations, { de: { 'common.docs': 'Dokumentation', 'playground.preview': 'Vorschau' } });
+  assert.deepEqual((await read(b)).translations, {});
+  await writeFile(file, '{"common.docs":42}');
+  await assert.rejects(buildContent(a), /flat string translation dictionary/);
+});
