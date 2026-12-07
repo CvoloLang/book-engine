@@ -136,7 +136,14 @@ jobs:
           npm install --offline --ignore-scripts --no-audit --no-fund --save-dev "$RUNNER_TEMP/book-release/cvolo-book-engine-0.1.0.tgz"
           npm run build
           test -s .book-engine/0.1.0/build/en/main/docs/guide/welcome/index.html
+          mkdir -p static/custom
+          printf 'Temporary asset' > static/custom/temporary.txt
+          npm run build
+          test -s .book-engine/0.1.0/build/custom/temporary.txt
+          rm -r static
           BASE_PATH=/docs-preview npm run build
+          test ! -e .book-engine/0.1.0/build/custom/temporary.txt
+          test ! -e static
           output="$(npx --no-install book output .)"
           test "$output" = "$RUNNER_TEMP/minimal-project/.book-engine/0.1.0/build"
           node --input-type=module - "$output" <<'NODE'

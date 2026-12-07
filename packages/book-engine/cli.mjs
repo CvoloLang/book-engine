@@ -114,8 +114,8 @@ async function prepare(project) {
 /** Publish project assets without following links or replacing generated content. */
 async function publishStatic(project, target) {
   const source = path.join(project, 'static');
-  if (!(await exists(source))) return;
-  if (!(await lstat(source)).isDirectory()) throw new Error('Project static must be a real directory.');
+  const hasSource = await exists(source);
+  if (hasSource && !(await lstat(source)).isDirectory()) throw new Error('Project static must be a real directory.');
 
   const destination = path.join(target, 'static');
   const reserved = new Set(['book-assets', 'search-index.json']);
@@ -138,7 +138,7 @@ async function publishStatic(project, target) {
       }
     }
   }
-  await visit(source, destination, true);
+  if (hasSource) await visit(source, destination, true);
 }
 
 /** Execute the versioned host using the original project as its content root. */
