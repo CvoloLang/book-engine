@@ -85,7 +85,7 @@ test('shared scopes propagate only explicitly shared values and reject incompati
 for (const lang of ['ru', 'en']) {
   test('state engine examples render and share stack updates (' + lang + ')', async () => {
     const { getControls, getState, getVariants, applyAction, projectSharedState } = await import('@cvolo/visuals');
-    const url = new URL('../../fixtures/content/main/' + lang + '/authoring/03-visuals/3-7-state-and-actions.md', import.meta.url);
+    const url = new URL('../../fixtures/site/src/content/main/' + lang + '/authoring/03-visuals/3-7-state-and-actions.md', import.meta.url);
     const blocks = extractDiagrams(await readFile(url, 'utf8'));
     assert.equal(blocks.length, 4);
     for (const { source } of blocks) {
@@ -132,7 +132,7 @@ test('control conditions preserve values and validate boolean expressions', asyn
 for (const locale of ['en', 'ru']) {
   test('collection examples implement indexed, LIFO, FIFO and deque operations (' + locale + ')', async () => {
     const { getControls, getState, getActions, applyAction, isActionEnabled, getVariants, renderDiagramView } = await import('@cvolo/visuals');
-    const url = new URL('../../fixtures/content/main/' + locale + '/authoring/03-visuals/3-12-collection-simulations.md', import.meta.url);
+    const url = new URL('../../fixtures/site/src/content/main/' + locale + '/authoring/03-visuals/3-12-collection-simulations.md', import.meta.url);
     const diagrams = extractDiagrams(await readFile(url, 'utf8'));
     assert.equal(diagrams.length, 5);
     const scenarios = [
@@ -235,7 +235,7 @@ test('cached authored definitions never share public mutations or reader state',
 for (const locale of ['en', 'ru']) {
   test('List cells select, load and deselect indexed values (' + locale + ')', async () => {
     const { getControls, getState, getActions, applyAction, isActionEnabled, renderDiagramView } = await import('@cvolo/visuals');
-    const url = new URL('../../fixtures/content/main/' + locale + '/authoring/03-visuals/3-12-collection-simulations.md', import.meta.url);
+    const url = new URL('../../fixtures/site/src/content/main/' + locale + '/authoring/03-visuals/3-12-collection-simulations.md', import.meta.url);
     const [{ source }] = extractDiagrams(await readFile(url, 'utf8'));
     const controls = getControls(source);
     let state = getState(controls);

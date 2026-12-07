@@ -92,7 +92,7 @@ test('export extracts only actual diagram fences, not examples inside other fenc
 
 for (const lang of ['ru', 'en']) {
   test('all authoring examples render in both themes (' + lang + ')', async () => {
-    const filename = new URL('../../fixtures/content/main/' + lang + '/authoring/03-visuals/3-1-diagrams.md', import.meta.url);
+    const filename = new URL('../../fixtures/site/src/content/main/' + lang + '/authoring/03-visuals/3-1-diagrams.md', import.meta.url);
     const blocks = extractDiagrams(await readFile(filename, 'utf8'));
     assert.equal(blocks.length, 4);
     for (const block of blocks) {
@@ -154,7 +154,7 @@ test('named data expressions can be reused and cycles are rejected', async () =>
 for (const lang of ['ru','en']) {
   test('visual gallery renders finite states and slider endpoints (' + lang + ')', async () => {
     const { getVariants, getControls } = await import('@cvolo/visuals');
-    const filename = new URL('../../fixtures/content/main/' + lang + '/authoring/03-visuals/3-2-interactive-diagrams.md',import.meta.url);
+    const filename = new URL('../../fixtures/site/src/content/main/' + lang + '/authoring/03-visuals/3-2-interactive-diagrams.md',import.meta.url);
     const blocks = extractDiagrams(await readFile(filename,'utf8'));
     assert.equal(blocks.length,9);
     for (const block of blocks) {
@@ -324,7 +324,7 @@ test('elbow routing reserves space for the arrowhead before the target', () => {
 for (const lang of ['ru','en']) {
   test('step-by-step authoring example renders all states (' + lang + ')', async () => {
     const { getVariants } = await import('@cvolo/visuals');
-    const url = new URL('../../fixtures/content/main/' + lang + '/authoring/03-visuals/3-3-step-diagrams.md',import.meta.url);
+    const url = new URL('../../fixtures/site/src/content/main/' + lang + '/authoring/03-visuals/3-3-step-diagrams.md',import.meta.url);
     const [block] = extractDiagrams(await readFile(url,'utf8'));
     assert.equal(getVariants(block.source).length,3);
     for (const state of getVariants(block.source)) {

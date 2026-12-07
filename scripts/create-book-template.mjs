@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, writeFile, lstat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -27,6 +27,15 @@ export async function createTemplate(destination) {
   };
 
   for (const name of ['src', 'static', 'scripts', 'config', 'packages/book-core', 'package.json', 'package-lock.json', 'svelte.config.js', 'vite.config.ts', 'tsconfig.json', '.gitignore']) {
+    if (name === 'static') {
+      try {
+        await lstat(path.join(root, name));
+      } catch (error) {
+        if (error?.code !== 'ENOENT') throw error;
+        await mkdir(path.join(target, name), { recursive: true });
+        continue;
+      }
+    }
     await copy(name);
   }
 

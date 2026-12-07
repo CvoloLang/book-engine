@@ -43,7 +43,7 @@ test('code blocks preserve whitespace and safely render prepared dual-theme toke
 for (const locale of ['ru', 'en']) {
   test('component examples render in both themes (' + locale + ')', async () => {
     const { getVariants, getControls, getState, applyAction, prepareCodeHighlights } = await import('@cvolo/visuals');
-    const url = new URL('../../fixtures/content/main/' + locale + '/authoring/03-visuals/3-8-visual-components.md', import.meta.url);
+    const url = new URL('../../fixtures/site/src/content/main/' + locale + '/authoring/03-visuals/3-8-visual-components.md', import.meta.url);
     const diagrams = extractDiagrams(await readFile(url, 'utf8'));
     assert.equal(diagrams.length, 3);
     for (const { source } of diagrams) {
@@ -96,7 +96,7 @@ test('embedded edges have stable keys while exported edges remain plain SVG', as
 for (const locale of ['ru', 'en']) {
   test('interaction examples render all finite states (' + locale + ')', async () => {
     const { getVariants } = await import('@cvolo/visuals');
-    const url = new URL('../../fixtures/content/main/' + locale + '/authoring/03-visuals/3-9-visual-interactions.md', import.meta.url);
+    const url = new URL('../../fixtures/site/src/content/main/' + locale + '/authoring/03-visuals/3-9-visual-interactions.md', import.meta.url);
     const diagrams = extractDiagrams(await readFile(url, 'utf8'));
     assert.equal(diagrams.length, 6);
     for (const { source } of diagrams) {
@@ -158,7 +158,7 @@ test('architecture recipes support both root shorthand and the composable body f
 for (const locale of ['en', 'ru']) {
   test('layout recipe examples render and match across JSON and TOML (' + locale + ')', async () => {
     const { prepareDiagram } = await import('../../lib/prepare-diagram.ts');
-    const url = new URL('../../fixtures/content/main/' + locale + '/authoring/03-visuals/3-13-layout-recipes.md', import.meta.url);
+    const url = new URL('../../fixtures/site/src/content/main/' + locale + '/authoring/03-visuals/3-13-layout-recipes.md', import.meta.url);
     const blocks = extractDiagrams(await readFile(url, 'utf8'));
     assert.equal(blocks.length, 4);
     const prepared = await Promise.all(blocks.map(block => prepareDiagram(block.source, block.format)));

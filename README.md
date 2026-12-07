@@ -9,7 +9,7 @@ Reusable Markdown documentation engine with interactive Visuals and CVIS diagram
 
 ## Development
 
-Requires Node.js 22.12 or newer. Run `npm ci`, `npm run dev`, `npm run check` and `npm run build` in this repository. During migration, the imported Cvolo content remains a regression fixture until the independent engine fixtures replace it. The original history is preserved on `archive/book-source`.
+Requires Node.js 22.12 or newer. Run `npm ci`, `npm run dev`, `npm run check` and `npm run build` in this repository. The development site documents Book Engine itself. The imported Cvolo content is retained only as a regression fixture under scripts/fixtures/site. The original history is preserved on `archive/book-source`.
 
 ## Related projects
 
