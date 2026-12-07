@@ -56,6 +56,12 @@ jobs:
       - name: Build standalone site
         run: |
           cd "$RUNNER_TEMP/book-template"
+          for script in create-book-template package-book-engine benchmark-visuals export-diagrams export-diagram-html; do
+            test ! -e "scripts/$script.mjs"
+          done
+          test ! -e scripts/tests
+          test ! -e config/go-to-definition.html
+          test ! -e static/brand
           mkdir -p src/content/main/en/guide/.obsidian/plugins/example
           printf '{}' > src/content/main/en/guide/.obsidian/plugins/example/manifest.json
           printf 'Private plugin notes\n' > src/content/main/en/guide/.obsidian/plugins/example/README.md
