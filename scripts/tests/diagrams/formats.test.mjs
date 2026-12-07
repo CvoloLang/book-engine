@@ -27,7 +27,7 @@ test('TOML libraries resolve consistently for both localized examples', async ()
   const { resolveDiagramStyleLibrary } = await import('../../lib/visual-styles.mjs');
   const { materializeDiagram } = await import('@cvolo/visuals');
   for (const locale of ['ru', 'en']) {
-    const url = new URL('../../../src/content/main/' + locale + '/authoring/03-visuals/3-10-visual-styles.md', import.meta.url);
+    const url = new URL('../../fixtures/content/main/' + locale + '/authoring/03-visuals/3-10-visual-styles.md', import.meta.url);
     const [{ source }] = extractDiagrams(await readFile(url, 'utf8'));
     const prepared = await resolveDiagramStyleLibrary(source);
     const document = JSON.parse(materializeDiagram(prepared));
@@ -93,7 +93,7 @@ test('localized JSON and TOML authoring examples are equivalent', async () => {
   const { prepareDiagram } = await import('../../lib/prepare-diagram.ts');
   for (const locale of ['ru', 'en']) {
     for (const article of ['3-10-visual-styles', '3-11-visual-portability']) {
-      const url = new URL('../../../src/content/main/' + locale + '/authoring/03-visuals/' + article + '.md', import.meta.url);
+      const url = new URL('../../fixtures/content/main/' + locale + '/authoring/03-visuals/' + article + '.md', import.meta.url);
       const blocks = extractDiagrams(await readFile(url, 'utf8'));
       assert.equal(blocks.length, 2);
       const [json, toml] = await Promise.all(blocks.map(block => prepareDiagram(block.source, block.format)));
@@ -165,7 +165,7 @@ test('CVIS fences and standalone files use the shared preparation pipeline', asy
 test('stack and heap tutorial CVIS examples render both localized variants', async () => {
   const { prepareDiagram } = await import('../../lib/prepare-diagram.ts');
   for (const locale of ['en','ru']) {
-    const url = new URL('../../../src/content/main/' + locale + '/book/04-types/4-9-stack-and-heap.md', import.meta.url);
+    const url = new URL('../../fixtures/content/main/' + locale + '/book/04-types/4-9-stack-and-heap.md', import.meta.url);
     const blocks = extractDiagrams(await readFile(url,'utf8')).filter(block => block.format === 'cvis');
     assert.equal(blocks.length,2);
     const [arrays,points] = await Promise.all(blocks.map(block => prepareDiagram(block.source,block.format)));
@@ -180,7 +180,7 @@ test('ownership tutorial illustrates copying, moving and partial moves in both l
   const { prepareDiagram } = await import('../../lib/prepare-diagram.ts');
   const { materializeDiagram, applyAction } = await import('@cvolo/visuals');
   for (const locale of ['en', 'ru']) {
-    const url = new URL('../../../src/content/main/' + locale + '/book/04-types/4-10-ownership.md', import.meta.url);
+    const url = new URL('../../fixtures/content/main/' + locale + '/book/04-types/4-10-ownership.md', import.meta.url);
     const blocks = extractDiagrams(await readFile(url,'utf8')).filter(block => block.format === 'cvis');
     assert.equal(blocks.length,3);
     const [copy,move,partial] = await Promise.all(blocks.map(block => prepareDiagram(block.source,block.format)));
@@ -205,7 +205,7 @@ test('borrowing tutorial distinguishes shared access, last use and owner moves',
   const { prepareDiagram } = await import('../../lib/prepare-diagram.ts');
   const { materializeDiagram } = await import('@cvolo/visuals');
   for (const locale of ['en', 'ru']) {
-    const url = new URL('../../../src/content/main/' + locale + '/book/04-types/4-11-borrowing.md', import.meta.url);
+    const url = new URL('../../fixtures/content/main/' + locale + '/book/04-types/4-11-borrowing.md', import.meta.url);
     const blocks = extractDiagrams(await readFile(url,'utf8')).filter(block => block.format === 'cvis');
     assert.equal(blocks.length,3);
     const [shared,lastUse,owner] = await Promise.all(blocks.map(block => prepareDiagram(block.source,block.format)));
@@ -228,7 +228,7 @@ test('collection tutorial demonstrates slice bounds, representation, accumulatio
   const { materializeDiagram, applyAction } = await import('@cvolo/visuals');
   for (const locale of ['en','ru']) {
     const read = async name => {
-      const url = new URL('../../../src/content/main/' + locale + '/book/06-collections/' + name + '.md', import.meta.url);
+      const url = new URL('../../fixtures/content/main/' + locale + '/book/06-collections/' + name + '.md', import.meta.url);
       const blocks = extractDiagrams(await readFile(url,'utf8')).filter(block => block.format === 'cvis');
       assert.equal(blocks.length,2);
       return Promise.all(blocks.map(block => prepareDiagram(block.source,block.format)));

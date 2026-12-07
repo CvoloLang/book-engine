@@ -37,7 +37,7 @@ test('field editors support the full declared field limit with long names', () =
 for (const lang of ['ru','en']) {
   test('field editor authoring example renders default and reordered states ('+lang+')', async () => {
     const {getControls,orderFields} = await import('@cvolo/visuals');
-    const url=new URL('../../../src/content/main/'+lang+'/authoring/03-visuals/3-4-interactive-editors.md',import.meta.url);
+    const url=new URL('../../fixtures/content/main/'+lang+'/authoring/03-visuals/3-4-interactive-editors.md',import.meta.url);
     const [block]=extractDiagrams(await readFile(url,'utf8'));
     const [control]=getControls(block.source);
     for (const theme of ['light','dark']) {
@@ -86,7 +86,7 @@ test('code editor parses only declarations from the author type catalog',async()
 for (const lang of ['ru','en']) {
   test('all editor examples render in both themes ('+lang+')',async()=>{
     const {getVariants,getControls,resizeNumberGrid}=await import('@cvolo/visuals');
-    const url=new URL('../../../src/content/main/'+lang+'/authoring/03-visuals/3-4-interactive-editors.md',import.meta.url);
+    const url=new URL('../../fixtures/content/main/'+lang+'/authoring/03-visuals/3-4-interactive-editors.md',import.meta.url);
     const blocks=extractDiagrams(await readFile(url,'utf8'));
     assert.equal(blocks.length,6);
     for (const {source} of blocks) {
@@ -161,7 +161,7 @@ for(const lang of ['ru','en']) {
   test('animation and memory examples render every finite state ('+lang+')',async()=>{
     const {getControls,getVariants}=await import('@cvolo/visuals');
     for(const name of ['3-5-animated-diagrams','3-6-memory-visualizations']) {
-      const url=new URL('../../../src/content/main/'+lang+'/authoring/03-visuals/'+name+'.md',import.meta.url);
+      const url=new URL('../../fixtures/content/main/'+lang+'/authoring/03-visuals/'+name+'.md',import.meta.url);
       const blocks=extractDiagrams(await readFile(url,'utf8'));
       assert.equal(blocks.length, name === '3-6-memory-visualizations' ? 3 : 2);
       for(const {source} of blocks) {

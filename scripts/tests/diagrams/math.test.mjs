@@ -42,7 +42,7 @@ test('formula text may be computed from validated control state', () => {
 
 test('math gallery renders all supported examples in both SVG themes and rejects negative cases', () => {
   for (const locale of ['en', 'ru']) {
-    const article = readFileSync(new URL('../../../src/content/main/' + locale + '/authoring/03-visuals/3-22-math-gallery.md', import.meta.url), 'utf8');
+    const article = readFileSync(new URL('../../fixtures/content/main/' + locale + '/authoring/03-visuals/3-22-math-gallery.md', import.meta.url), 'utf8');
     const diagrams = extractVisualBlocks(article).filter(block => block.kind === 'diagram');
     assert.equal(diagrams.length, 10);
     let formulas = 0;
