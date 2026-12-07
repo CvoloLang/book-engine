@@ -1,8 +1,8 @@
-name: Check documentation
+name: Check Book Engine
 
 on:
   push:
-    branches: [master, dev, feature/markdown-diagrams, feature/visuals-package-integration, feature/cvis-integration, feature/book-core, fix/dependency-audit, fix/book-acceptance, 'release/v*']
+    branches: [main, feature/import-engine, 'release/v*']
     tags: ['v*']
   pull_request:
 
