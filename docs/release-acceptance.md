@@ -40,3 +40,7 @@ CI 47671748285 passed the managed build, preview, two-version upgrade, minimal p
 CI 47695085670 passed all Linux acceptance checks, including resolved Pages resources and hydrated navigation in Chromium, Firefox and WebKit. A successful run does not establish that cold-start reloads are eliminated. Windows managed build is now a required release check, including a project path containing spaces. Actual Pages deployment and manual Obsidian live-edit acceptance are still outstanding.
 
 CI 47774569418 passed all required checks including Windows managed build. Manual Windows managed dev, build and preview were confirmed by the project owner; production navigation had no noticeable delays, while dev remained slow. Live Obsidian edits and actual Pages deployment have not been confirmed. Keep these as explicit outstanding checks rather than treating them as completed.
+
+## Independent engine repository
+
+CI 47812702377 in CvoloLang/book-engine passed the standalone demo build, full regression suite, three browser engines and Windows managed build after replacing the Cvolo site. The original articles and example sources remain in CvoloLang/book and archive/book-source; the regression corpus is kept under scripts/fixtures/site. The independent engine preview has not yet been published.
