@@ -66,6 +66,7 @@ short = "RU"
 id = "de"
 label = "Deutsch"
 short = "DE"
+require_translation = false
 
 [[sections]]
 id = "book"

@@ -88,3 +88,5 @@ with the project configuration and are read during content generation.
 Visuals controls use the same dictionary with the `visuals.` prefix, for example
 `"visuals.viewSource": "Quelltext"` or `"visuals.reset": "Zurücksetzen"`.
 Unknown keys are ignored by the renderer; missing entries retain its built-in defaults.
+
+For a language being introduced gradually, set `require_translation = false` in its `[[languages]]` entry. Strict translation auditing still requires complete coverage for all other configured languages. This setting does not generate missing articles or change their routes.

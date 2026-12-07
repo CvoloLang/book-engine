@@ -53,7 +53,7 @@ for (const version of new Set(routes.map((r) => r.version))) {
 async function verifyTranslations() {
   const book = await readToml(path.join(root, 'config', 'book.toml'));
   const versionConfig = await readToml(path.join(root, 'config', 'versions.toml'));
-  const languages = book.languages.map((language) => String(language.id));
+  const languages = book.languages.filter(language => language.require_translation !== false).map(language => String(language.id));
   const versions = versionConfig.versions.map((version) => String(version.id));
   const strict = process.argv.includes('--strict-translations');
   const missing = [];
