@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { onMount } from 'svelte';
   import type { editor } from 'monaco-editor';
   import type { PlaygroundFormat } from './playground-language';
@@ -6,7 +7,7 @@
   let { drafts, format, locale, diagnostic, onChange }: {
     drafts: Record<PlaygroundFormat, string>;
     format: PlaygroundFormat;
-    locale: 'ru' | 'en';
+    locale: string;
     diagnostic: string;
     onChange: (format: PlaygroundFormat, value: string) => void;
   } = $props();
@@ -43,7 +44,7 @@
         activeFormat = format;
         instance = monaco.editor.create(host, {
           model: models[format], theme: theme(), automaticLayout: true,
-          ariaLabel: locale === 'ru' ? 'Исходник схемы' : 'Diagram source',
+          ariaLabel: t(locale, 'editor.diagramSource'),
           fontSize: 14, lineHeight: 22, tabSize: 2, insertSpaces: true,
           'semanticHighlighting.enabled': true, inlayHints: { enabled: 'on' },
           minimap: { enabled: false }, wordWrap: 'on', scrollBeyondLastLine: false,
@@ -100,7 +101,7 @@
         const cursor = instance.getPosition();
         if (cursor) position = { line: cursor.lineNumber, column: cursor.column };
       }
-      instance.updateOptions({ ariaLabel: language === 'ru' ? 'Исходник схемы' : 'Diagram source' });
+      instance.updateOptions({ ariaLabel: t(language, 'editor.diagramSource') });
     } finally { syncing = false; }
   });
 
@@ -138,12 +139,12 @@
   <div bind:this={host} id="visual-source" class="min-h-0 flex-1 overflow-hidden"></div>
   {#if !loaded}
     <div class="absolute inset-0 grid place-items-center p-6 text-sm text-zinc-500">
-      {#if loadError}<p role="alert">{locale === 'ru' ? 'Ошибка редактора: ' : 'Editor initialization failed: '}{loadError}</p>
-      {:else}<p>{locale === 'ru' ? 'Загрузка редактора…' : 'Loading editor…'}</p>{/if}
+      {#if loadError}<p role="alert">{t(locale, 'editor.editorInitializationFailed')}{loadError}</p>
+      {:else}<p>{t(locale, 'editor.loadingEditor')}</p>{/if}
     </div>
   {/if}
   <div class="flex shrink-0 items-center justify-between border-t border-zinc-200 px-3 py-1.5 text-xs text-zinc-500 dark:border-zinc-800">
-    <span>{format.toUpperCase()} · UTF-8 {#if format === 'cvis'}<span data-cvis-lsp-status={lspStatus}> · LSP: {lspStatus === 'ready' ? (locale === 'ru' ? 'готов' : 'ready') : lspStatus === 'error' ? (locale === 'ru' ? 'ошибка' : 'error') : (locale === 'ru' ? 'подключение' : 'connecting')}</span>{/if}</span>
-    <span>{locale === 'ru' ? 'Стр.' : 'Ln'} {position.line}, {locale === 'ru' ? 'стлб.' : 'Col'} {position.column}</span>
+    <span>{format.toUpperCase()} · UTF-8 {#if format === 'cvis'}<span data-cvis-lsp-status={lspStatus}> · LSP: {lspStatus === 'ready' ? (t(locale, 'editor.ready')) : lspStatus === 'error' ? (t(locale, 'editor.error')) : (t(locale, 'editor.connecting'))}</span>{/if}</span>
+    <span>{t(locale, 'editor.ln')} {position.line}, {t(locale, 'editor.col')} {position.column}</span>
   </div>
 </div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t, normalizeUiLocale } from '$lib/i18n';
   import { onMount } from 'svelte';
   import Builder from '$lib/visuals/Builder.svelte';
   import SourceEditor from '$lib/visuals/SourceEditor.svelte';
@@ -51,7 +52,7 @@
   let dslExample = $state('wave');
   const dslExamples: Record<string,string> = {wave,network,pendulum,counter,components};
   let dslDiagnostic = $state('');
-  let locale = $state<'ru' | 'en'>('en');
+  let locale = $state<string>(siteConfig.site.defaultLanguage);
   let preview = $state<HTMLDivElement>();
   let error = $state('');
   let valid = $state(false);
@@ -59,10 +60,10 @@
   let copyStatus = $state('');
   let ready = $state(false);
   let conversionError = $state('');
-  let ru = $derived(locale === 'ru');
 
   onMount(() => {
-    if (new URLSearchParams(location.search).get('lang') === 'ru') locale = 'ru';
+    const requested = new URLSearchParams(location.search).get('lang');
+    if (siteConfig.languages.some(language => language.id === requested)) locale = requested!;
     try {
       const incoming = sessionStorage.getItem('cvolo-visuals-import');
       if (incoming) {
@@ -92,7 +93,7 @@
         if (cancelled) return;
         // The figure renderer validates defaults, finite choices, styles,
         // expressions, geometry and actions before returning safe markup.
-        const html = renderDiagramFigure(normalized, language, 'playground', source, syntax);
+        const html = renderDiagramFigure(normalized, normalizeUiLocale(language), 'playground', source, syntax);
         host.innerHTML = html;
         error = '';
         valid = true;
@@ -153,9 +154,9 @@
       const source = drafts[format], syntax = format;
       if (syntax === 'cvis') await normalizePlaygroundSource(source, syntax);
       await navigator.clipboard.writeText(fence + 'diagram ' + syntax + '\n' + source + '\n' + fence);
-      copyStatus = ru ? 'Скопировано' : 'Copied';
+      copyStatus = t(locale, 'playground.copied');
     } catch {
-      copyStatus = ru ? 'Не удалось скопировать. Выделите исходник вручную.' : 'Copy failed. Select the source manually.';
+      copyStatus = t(locale, 'playground.copyFailedSelectTheSource');
     }
   }
 
@@ -166,33 +167,33 @@
 </script>
 
 <svelte:head>
-  <title>{ru ? 'Редактор схем' : 'Visuals playground'} - Cvolo</title>
+  <title>{t(locale, 'playground.visualsPlayground')} - {siteConfig.site.name}</title>
 </svelte:head>
 
 <main class="workspace" class:dragging>
   <div class="workspace-toolbar">
     <div class="flex min-w-0 items-center gap-2">
       <FileCode class="size-5 shrink-0 text-violet-500" />
-      <h1 class="whitespace-nowrap font-semibold">{ru ? 'Редактор схем' : 'Visuals Playground'}</h1>
+      <h1 class="whitespace-nowrap font-semibold">{t(locale, 'playground.visualsPlayground2')}</h1>
     </div>
     <div class="toolbar-group">
-      <button type="button" class="tool" data-playground-builder disabled={format === "cvis"} aria-pressed={builderVisible} onclick={() => showBuilder = !showBuilder} title={ru ? 'Структура' : 'Structure'}><PanelLeft class="size-4" /><span>{ru ? 'Структура' : 'Structure'}</span></button>
+      <button type="button" class="tool" data-playground-builder disabled={format === "cvis"} aria-pressed={builderVisible} onclick={() => showBuilder = !showBuilder} title={t(locale, 'playground.structure')}><PanelLeft class="size-4" /><span>{t(locale, 'playground.structure')}</span></button>
       <span class="toolbar-divider"></span>
       <button type="button" class="tool icon-tool" data-playground-undo onclick={() => sourceEditor?.undo()} aria-label="Undo" title="Undo (Ctrl+Z)"><Undo2 class="size-4" /></button>
       <button type="button" class="tool icon-tool" data-playground-redo onclick={() => sourceEditor?.redo()} aria-label="Redo" title="Redo"><Redo2 class="size-4" /></button>
-      <button type="button" class="tool" onclick={resetExample}><RotateCcw class="size-4" /><span>{ru ? 'Пример' : 'Example'}</span></button>
+      <button type="button" class="tool" onclick={resetExample}><RotateCcw class="size-4" /><span>{t(locale, 'playground.example')}</span></button>
     </div>
     <div class="toolbar-group ml-auto">
       {#if routes.some(route => route.lang === locale && route.version === siteConfig.site.defaultVersion && route.slug === siteConfig.site.visualsReference)}
-        <a class="tool" href={base + '/' + locale + '/' + siteConfig.site.defaultVersion + '/docs/' + siteConfig.site.visualsReference + '/'}><BookOpen class="size-4" /><span>{ru ? 'Справочник' : 'Reference'}</span></a>
+        <a class="tool" href={base + '/' + locale + '/' + siteConfig.site.defaultVersion + '/docs/' + siteConfig.site.visualsReference + '/'}><BookOpen class="size-4" /><span>{t(locale, 'playground.reference')}</span></a>
       {/if}
-      <select aria-label="Language" bind:value={locale} class="workspace-select"><option value="en">EN</option><option value="ru">RU</option></select>
+      <select aria-label={t(locale, 'common.language')} bind:value={locale} class="workspace-select">{#each siteConfig.languages as language}<option value={language.id}>{language.label}</option>{/each}</select>
     </div>
   </div>
   <div class="workspace-panes" class:with-builder={builderVisible} style:--editor-split={split + 'fr'} style:--preview-split={(100 - split) + 'fr'}>
     {#if builderVisible}
       <aside class="builder-pane">
-        <div class="pane-heading"><PanelLeft class="size-4 text-zinc-500" />{ru ? 'Структура' : 'Structure'}</div>
+        <div class="pane-heading"><PanelLeft class="size-4 text-zinc-500" />{t(locale, 'playground.structure')}</div>
         <div class="builder-scroll">
           {#if format !== "cvis"}
           {#key format}
@@ -209,33 +210,33 @@
           <span class="font-mono text-xs">diagram.{format}</span>
         </div>
         <div class="toolbar-group ml-auto">
-          <select id="visual-format" aria-label={ru ? 'Формат' : 'Format'} bind:value={format} class="workspace-select"><option value="cvis">CVIS</option><option value="json">JSON</option><option value="toml">TOML</option></select>
+          <select id="visual-format" aria-label={t(locale, 'playground.format')} bind:value={format} class="workspace-select"><option value="cvis">CVIS</option><option value="json">JSON</option><option value="toml">TOML</option></select>
           {#if format === 'cvis'}
-            <select class="workspace-select" aria-label={ru ? 'Пример DSL' : 'DSL example'} bind:value={dslExample} onchange={resetExample}>
+            <select class="workspace-select" aria-label={t(locale, 'playground.dSLExample')} bind:value={dslExample} onchange={resetExample}>
               <option value="wave">Wave</option><option value="network">Network</option><option value="pendulum">Pendulum</option><option value="counter">Counter</option><option value="components">Components</option>
             </select>
             <button type="button" class="tool" data-cvis-export="json" onclick={() => convert('json')}>JSON</button>
             <button type="button" class="tool" data-cvis-export="toml" onclick={() => convert('toml')}>TOML</button>
           {:else}
-          <button type="button" class="tool icon-tool" data-playground-convert onclick={() => convert()} title={ru ? 'Преобразовать в ' + (format === 'json' ? 'TOML' : 'JSON') : 'Convert to ' + (format === 'json' ? 'TOML' : 'JSON')} aria-label={ru ? 'Преобразовать формат' : 'Convert format'}><ArrowLeftRight class="size-4" /></button>
+          <button type="button" class="tool icon-tool" data-playground-convert onclick={() => convert()} title={t(locale, 'playground.convertToFormat', { format: format === 'json' ? 'TOML' : 'JSON' })} aria-label={t(locale, 'playground.convertFormat')}><ArrowLeftRight class="size-4" /></button>
           {/if}
-          {#if format === 'json' || format === 'cvis'}<button type="button" class="tool icon-tool" onclick={() => sourceEditor?.formatSource()} title={ru ? 'Форматировать исходник' : 'Format source'} aria-label="Format source"><Braces class="size-4" /></button>{/if}
-          <button type="button" class="tool icon-tool" data-playground-copy onclick={copyMarkdown} title={ru ? 'Копировать Markdown' : 'Copy Markdown'} aria-label={ru ? 'Копировать Markdown' : 'Copy Markdown'}><Copy class="size-4" /></button>
+          {#if format === 'json' || format === 'cvis'}<button type="button" class="tool icon-tool" onclick={() => sourceEditor?.formatSource()} title={t(locale, 'playground.formatSource')} aria-label="Format source"><Braces class="size-4" /></button>{/if}
+          <button type="button" class="tool icon-tool" data-playground-copy onclick={copyMarkdown} title={t(locale, 'playground.copyMarkdown')} aria-label={t(locale, 'playground.copyMarkdown')}><Copy class="size-4" /></button>
         </div>
       </div>
       <SourceEditor bind:this={sourceEditor} {drafts} {format} {locale} diagnostic={dslDiagnostic} onChange={replaceDraft} />
       {#if conversionError}<div class="pane-message text-red-600 dark:text-red-400" data-playground-conversion-error role="alert">{conversionError}</div>{/if}
       {#if copyStatus}<div class="pane-message" role="status">{copyStatus}</div>{/if}
     </section>
-    <div class="splitter" role="separator" tabindex="0" aria-label={ru ? 'Размер панелей' : 'Resize editor and preview'} aria-orientation="vertical" aria-valuemin={25} aria-valuemax={75} aria-valuenow={Math.round(split)}
+    <div class="splitter" role="separator" tabindex="0" aria-label={t(locale, 'playground.resizeEditorAndPreview')} aria-orientation="vertical" aria-valuemin={25} aria-valuemax={75} aria-valuenow={Math.round(split)}
       onpointerdown={startResize} onpointermove={resize} onpointerup={() => dragging = false} onpointercancel={() => dragging = false} onlostpointercapture={() => dragging = false} onkeydown={resizeKey}></div>
     <section class="preview-pane" bind:this={previewPane}>
       <div class="pane-heading">
-        <span>{ru ? 'Предпросмотр' : 'Preview'}</span>
+        <span>{t(locale, 'playground.preview')}</span>
         <span data-playground-status role="status" aria-live="polite" class="ml-auto text-xs">
-          {#if checking}<span class="text-zinc-500">{ru ? 'Проверка…' : 'Checking…'}</span>
-          {:else if error}<span class="text-red-600 dark:text-red-400">{ru ? 'Ошибка' : 'Error'}</span>{#if valid}<span class="ml-2 text-zinc-500">{ru ? 'Показана предыдущая корректная версия.' : 'Showing the last valid version.'}</span>{/if}
-          {:else if valid}<span class="text-green-700 dark:text-green-400">{ru ? 'Корректная схема' : 'Valid diagram'}</span>{/if}
+          {#if checking}<span class="text-zinc-500">{t(locale, 'playground.checking')}</span>
+          {:else if error}<span class="text-red-600 dark:text-red-400">{t(locale, 'playground.error')}</span>{#if valid}<span class="ml-2 text-zinc-500">{t(locale, 'playground.showingTheLastValidVersion')}</span>{/if}
+          {:else if valid}<span class="text-green-700 dark:text-green-400">{t(locale, 'playground.validDiagram')}</span>{/if}
           {#if error}<span class="sr-only">{error}</span>{/if}
         </span>
       </div>

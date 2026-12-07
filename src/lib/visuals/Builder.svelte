@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t, normalizeUiLocale, type TranslationKey } from '$lib/i18n';
   import { ChevronRight, Box, Layers, Plus, Trash2, Lock, Info, SlidersHorizontal } from '@lucide/svelte';
   import { parseDiagramDocument, type DiagramFormat } from '../../../scripts/lib/diagram-formats.ts';
   import { renderDiagramFigure } from '@cvolo/visuals';
@@ -6,12 +7,11 @@
     numericProperties, palette, removeElement, setElementProperty, type ElementPath, type PaletteKind, type Property } from './builder';
 
   let { source, format, locale, onChange }: {
-    source: string; format: DiagramFormat; locale: 'ru' | 'en'; onChange: (value: string) => void;
+    source: string; format: DiagramFormat; locale: string; onChange: (value: string) => void;
   } = $props();
   let selected = $state<ElementPath>([]);
   let kind = $state<PaletteKind>('node');
   let error = $state('');
-  let ru = $derived(locale === 'ru');
   let parsed = $derived.by(() => {
     try { return parseDiagramDocument(source, format); }
     catch { return undefined; }
@@ -35,7 +35,7 @@
         if (updated) nextPath = updated;
       });
       // Check the exact same authored model before replacing any draft.
-      renderDiagramFigure(JSON.stringify(parseDiagramDocument(next, format)), locale, 'builder');
+      renderDiagramFigure(JSON.stringify(parseDiagramDocument(next, format)), normalizeUiLocale(locale), 'builder');
       onChange(next);
       selected = nextPath;
     } catch (cause) {
@@ -52,18 +52,32 @@
     return value !== undefined && typeof value !== 'string' && typeof value !== 'number';
   }
 
-  const labels: Record<string, [string, string]> = {
-    node: ['Card', 'Карточка'], text: ['Text', 'Текст'], metric: ['Metric', 'Показатель'],
-    math: ['Formula', 'Формула'], rect: ['Rectangle', 'Прямоугольник'], circle: ['Circle', 'Круг'],
-    line: ['Line', 'Линия'], row: ['Horizontal layout', 'Горизонтальный ряд'],
-    column: ['Vertical layout', 'Вертикальная колонка'], group: ['Group', 'Группа'],
-    grid: ['Grid', 'Сетка'], canvas: ['Free canvas', 'Свободный холст'], chart: ['Chart', 'График'],
-    title: ['Title', 'Заголовок'], code: ['Value', 'Значение'], latex: ['LaTeX', 'LaTeX'],
-    x: ['X position', 'Координата X'], y: ['Y position', 'Координата Y'],
-    width: ['Width', 'Ширина'], height: ['Height', 'Высота'], gap: ['Spacing', 'Интервал'], columns: ['Columns', 'Колонки']
+  const labels: Record<string, TranslationKey> = {
+    node: 'builder.label.card',
+    text: 'builder.label.text',
+    metric: 'builder.label.metric',
+    math: 'builder.label.formula',
+    rect: 'builder.label.rectangle',
+    circle: 'builder.label.circle',
+    line: 'builder.label.line',
+    row: 'builder.label.horizontalLayout',
+    column: 'builder.label.verticalLayout',
+    group: 'builder.label.group',
+    grid: 'builder.label.grid',
+    canvas: 'builder.label.freeCanvas',
+    chart: 'builder.label.chart',
+    title: 'builder.label.title',
+    code: 'builder.label.value',
+    latex: 'builder.label.laTeX',
+    x: 'builder.label.xPosition',
+    y: 'builder.label.yPosition',
+    width: 'builder.label.width',
+    height: 'builder.label.height',
+    gap: 'builder.label.spacing',
+    columns: 'builder.label.columns'
   };
 
-  function label(key: string) { return labels[key]?.[ru ? 1 : 0] ?? key; }
+  function label(key: string) { return labels[key] ? t(locale, labels[key]) : key; }
 
   function isContainer(key: string) {
     return ['row','column','group','grid','canvas','cells','section','stackFlow','ellipse'].includes(key);
@@ -77,14 +91,14 @@
 <section data-visual-builder class="structure">
   <div class="intro">
     <Info size={15} class="shrink-0 text-violet-500" />
-    <p>{ru ? 'Выберите элемент в дереве, измените его свойства или добавьте новый. Код и схема обновятся автоматически.' : 'Select an element to edit its properties, or insert a new one. Code and preview update automatically.'}</p>
+    <p>{t(locale, 'builder.selectAnElementToEdit')}</p>
   </div>
   <div class="section">
-    <h2 class="section-title">{ru ? 'Структура схемы' : 'Diagram structure'} <span>{entries.length}</span></h2>
+    <h2 class="section-title">{t(locale, 'builder.diagramStructure')} <span>{entries.length}</span></h2>
     {#if !parsed || !entries.length}
-      <p class="hint">{ru ? 'Исправьте исходник, чтобы увидеть дерево элементов.' : 'Correct the source to see the element tree.'}</p>
+      <p class="hint">{t(locale, 'builder.correctTheSourceToSee')}</p>
     {:else}
-      <div class="tree" role="group" aria-label={ru ? 'Элементы' : 'Elements'}>
+      <div class="tree" role="group" aria-label={t(locale, 'builder.elements')}>
         {#each entries as entry (entry.path.join('.'))}
           <button type="button" data-builder-path={entry.path.join('.')} aria-pressed={selected.join('.') === entry.path.join('.')}
             onclick={() => select(entry.path)} style:padding-left={Math.min(10 + entry.depth * 14, 90) + 'px'}
@@ -92,7 +106,7 @@
             {#if entry.opaque}<Lock size={14} class="shrink-0"/>
             {:else if isContainer(entry.kind)}<Layers size={14} class="shrink-0"/>
             {:else}<Box size={14} class="shrink-0"/>{/if}
-            <span class="tree-label">{entry.opaque ? (ru ? 'Шаблон' : 'Template') : entry.label === entry.kind ? label(entry.kind) : entry.label}</span>
+            <span class="tree-label">{entry.opaque ? (t(locale, 'builder.template')) : entry.label === entry.kind ? label(entry.kind) : entry.label}</span>
             <span class="kind">{entry.kind}</span>
             {#if selected.join('.') === entry.path.join('.')}<ChevronRight size={12} class="shrink-0"/>{/if}
           </button>
@@ -100,19 +114,19 @@
       </div>
     {/if}
     <div class="insert">
-      <label for="builder-kind" class="field-label">{ru ? 'Добавить элемент' : 'Insert element'}</label>
+      <label for="builder-kind" class="field-label">{t(locale, 'builder.insertElement')}</label>
       <div class="insert-row">
-        <select id="builder-kind" data-builder-kind bind:value={kind} class="field" aria-label={ru ? 'Тип элемента' : 'Element kind'}>
+        <select id="builder-kind" data-builder-kind bind:value={kind} class="field" aria-label={t(locale, 'builder.elementKind')}>
           {#each palette as item}<option value={item}>{label(item)} ({item})</option>{/each}
         </select>
         <button type="button" data-builder-add class="primary" disabled={!targetPath || (target?.kind === 'cells' && kind !== 'node')}
-          onclick={() => { if (targetPath) apply(document => appendElement(document, targetPath!, kind)); }} aria-label={ru ? 'Добавить элемент' : 'Add element'}><Plus size={17}/></button>
+          onclick={() => { if (targetPath) apply(document => appendElement(document, targetPath!, kind)); }} aria-label={t(locale, 'builder.addElement')}><Plus size={17}/></button>
       </div>
-      <p class="hint">{target ? (ru ? 'В контейнер: ' : 'Into: ') + label(String(target.kind)) : (ru ? 'Выберите контейнер с обычными дочерними элементами.' : 'Select a container with literal children.')}</p>
+      <p class="hint">{target ? (t(locale, 'builder.into')) + label(String(target.kind)) : (t(locale, 'builder.selectAContainerWithLiteral'))}</p>
     </div>
   </div>
   <div class="section">
-    <h2 class="section-title"><SlidersHorizontal size={14}/>{ru ? 'Свойства' : 'Properties'}</h2>
+    <h2 class="section-title"><SlidersHorizontal size={14}/>{t(locale, 'builder.properties')}</h2>
     {#if node}
       <div class="selection">
         <div class="min-w-0">
@@ -120,7 +134,7 @@
           <p class="path" title={'body' + selected.map(i => '.children[' + i + ']').join('')}>{'body' + selected.map(i => '.children[' + i + ']').join('')}</p>
         </div>
         <button type="button" class="remove" data-builder-remove disabled={!canRemove} onclick={() => apply(document => removeElement(document, selected))}
-          title={ru ? 'Удалить элемент' : 'Remove element'} aria-label={ru ? 'Удалить элемент' : 'Remove element'}><Trash2 size={15}/></button>
+          title={t(locale, 'builder.removeElement')} aria-label={t(locale, 'builder.removeElement')}><Trash2 size={15}/></button>
       </div>
       <div class="fields">
         {#each properties as property}
@@ -128,23 +142,23 @@
           <label class="property">
             <span class="field-label">{label(property)} <span class="kind">{property}</span></span>
             {#if computed(value)}
-              <span class="locked" title={JSON.stringify(value)}><Lock size={12}/>{ru ? 'Выражение — в коде' : 'Expression — edit in code'}</span>
+              <span class="locked" title={JSON.stringify(value)}><Lock size={12}/>{t(locale, 'builder.expressionEditInCode')}</span>
             {:else}
               <input data-builder-property={property} type={(numericProperties as readonly string[]).includes(property) ? 'number' : 'text'}
-                step="any" value={String(value ?? '')} placeholder={ru ? 'Авто / не задано' : 'Auto / unset'}
+                step="any" value={String(value ?? '')} placeholder={t(locale, 'builder.autoUnset')}
                 onchange={event => setProperty(property, event.currentTarget)} class="field" />
             {/if}
           </label>
         {/each}
       </div>
     {:else}
-      <p class="hint">{ru ? 'Выберите элемент. Шаблоны доступны только в исходнике.' : 'Select an element. Templates are source-only.'}</p>
+      <p class="hint">{t(locale, 'builder.selectAnElementTemplatesAre')}</p>
     {/if}
     {#if error}<p data-builder-error role="alert" class="error">{error}</p>{/if}
   </div>
   <details class="help">
-    <summary>{ru ? 'Как работает панель?' : 'How does this panel work?'}</summary>
-    <p>{ru ? 'Контейнеры организуют дочерние элементы. При выборе обычного элемента новый добавляется в его родительский контейнер. Размеры можно оставить автоматическими; x/y доступны у элементов холста. Поля с выражениями редактируются в коде. Изменения проверяются до записи; комментарии и исходное форматирование при этом теряются. Отменяйте правки через Undo.' : 'Containers organize child elements. Selecting a leaf inserts into its parent. Leave dimensions unset for automatic sizing; canvas children expose x/y. Computed fields are edited in code. Changes are validated before writing, but comments and formatting are not retained. Use Undo to revert edits.'}</p>
+    <summary>{t(locale, 'builder.howDoesThisPanelWork')}</summary>
+    <p>{t(locale, 'builder.containersOrganizeChildElementsSelecting')}</p>
   </details>
 </section>
 

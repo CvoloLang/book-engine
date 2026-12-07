@@ -242,7 +242,7 @@
       sessionStorage.setItem('cvolo-visuals-import', sourceCode);
       window.location.assign(base + '/visuals/?lang=' + encodeURIComponent(lang ?? 'en'));
     } catch {
-      sourceError = lang === 'ru' ? 'Не удалось передать исходник. Скопируйте его вручную.' : 'Could not transfer source. Copy it manually.';
+      sourceError = t(lang, 'article.couldNotTransferSourceCopy');
     }
   }
 
@@ -476,7 +476,7 @@
     <div class="source-modal" class:diagram-source-modal={diagramSource} role="dialog" aria-modal="true" aria-label={`Source: ${sourcePath}`}>
       <header class="source-modal-header">
         <div class="min-w-0">
-          <div class="source-modal-eyebrow">{#if diagramSource}<span>{lang === 'ru' ? 'Исходник схемы · Markdown' : 'Diagram source · Markdown'}</span>{:else}<Github class="size-3.5" /> <span>{t(lang, 'source.githubSource')}</span>{/if}</div>
+          <div class="source-modal-eyebrow">{#if diagramSource}<span>{t(lang, 'article.diagramSourceMarkdown')}</span>{:else}<Github class="size-3.5" /> <span>{t(lang, 'source.githubSource')}</span>{/if}</div>
           <div class="source-modal-path" title={sourcePath}>{sourcePath}</div>
         </div>
         <div class="source-modal-actions">
@@ -484,7 +484,7 @@
             <a class="source-modal-action" href={sourceGithubUrl} target="_blank" rel="noreferrer"><ExternalLink class="size-3.5" /><span>{t(lang, 'source.viewOnGithub')}</span></a>
           {/if}
           {#if diagramSource}
-            <button class="source-modal-action" type="button" onclick={editDiagramSource} disabled={!sourceCode}><span>{lang === 'ru' ? 'Открыть в редакторе' : 'Open in playground'}</span></button>
+            <button class="source-modal-action" type="button" onclick={editDiagramSource} disabled={!sourceCode}><span>{t(lang, 'article.openInPlayground')}</span></button>
           {/if}
           <button class="source-modal-action" type="button" onclick={copySource} disabled={!sourceCode}><Copy class="size-3.5" /><span>{t(lang, 'common.copy')}</span></button>
           <button class="source-modal-close" type="button" onclick={closeSource} aria-label={t(lang, 'source.closeViewer')}><X class="size-4" /></button>
