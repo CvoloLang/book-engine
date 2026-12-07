@@ -36,3 +36,5 @@ Use the book-template artifact from a successful branch CI run. It contains a cl
 ## Managed engine acceptance
 
 CI 47671748285 passed the managed build, preview, two-version upgrade, minimal project and migration scenarios. Windows standalone production build was manually verified; managed Windows commands still need manual acceptance. CI 47677660646 failed the prefixed Pages resource check and Chromium navigation probe. Do not publish until these checks pass. The navigation test must distinguish a click before hydration from a reload after hydration; both cold-start responsiveness and production navigation remain acceptance concerns.
+
+CI 47695085670 passed all Linux acceptance checks, including resolved Pages resources and hydrated navigation in Chromium, Firefox and WebKit. A successful run does not establish that cold-start reloads are eliminated. Windows managed build is now a required release check, including a project path containing spaces. Actual Pages deployment and manual Obsidian live-edit acceptance are still outstanding.

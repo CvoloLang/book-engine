@@ -176,6 +176,39 @@ jobs:
           name: book-template
           path: ${{ runner.temp }}/book-release/
           if-no-files-found: error
+  managed-windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build minimal managed project on Windows
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $output = Join-Path $env:RUNNER_TEMP 'engine-package'
+          node scripts/package-book-engine.mjs $output
+          $package = Join-Path $output 'cvolo-book-engine-0.1.0.tgz'
+          $consumer = Join-Path $env:RUNNER_TEMP 'engine-consumer'
+          New-Item -ItemType Directory $consumer | Out-Null
+          Set-Location $consumer
+          npm install --offline --ignore-scripts --no-audit --no-fund $package
+          $project = Join-Path $env:RUNNER_TEMP 'Book acceptance project'
+          npx --no-install book init-managed $project
+          Set-Location $project
+          npm install --offline --ignore-scripts --no-audit --no-fund --save-dev $package
+          $note = 'src/content/main/en/guide/welcome.md'
+          Add-Content $note "`nWindows managed acceptance marker."
+          $before = (Get-FileHash $note).Hash
+          npm run build
+          $site = npx --no-install book output .
+          $page = Join-Path $site 'en/main/docs/guide/welcome/index.html'
+          if (!(Test-Path $page)) { throw 'Generated page missing' }
+          if (!(Select-String -Path $page -SimpleMatch 'Windows managed acceptance marker' -Quiet)) { throw 'Project content missing' }
+          if ((Get-FileHash $note).Hash -ne $before) { throw 'Source note changed' }
   browser:
     strategy:
       fail-fast: false
@@ -207,7 +240,7 @@ jobs:
 
   release:
     if: startsWith(github.ref, 'refs/heads/release/v') || startsWith(github.ref, 'refs/tags/v')
-    needs: [check, template, browser]
+    needs: [check, template, browser, managed-windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write
