@@ -2,6 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
+const fixtureRoot = fileURLToPath(new URL('../../fixtures/site/', import.meta.url));
 
 export default defineConfig({
   testDir: '.',
@@ -27,8 +28,9 @@ export default defineConfig({
   webServer: {
     command: 'npm run dev -- --host 127.0.0.1 --port 4173 --strictPort',
     cwd: root,
+    env: { BOOK_PROJECT_ROOT: fixtureRoot },
     url: 'http://127.0.0.1:4173',
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 120000
   }
 });

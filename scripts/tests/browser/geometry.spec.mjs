@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readdir, readFile } from 'node:fs/promises';
 
-const root = new URL('../../../src/content/main/', import.meta.url);
+const root = new URL('../../fixtures/content/main/', import.meta.url);
 const guide = '/main/docs/authoring/03-visuals/';
 
 // Inspect actual browser text and shape bounds, not server glyph estimates.

@@ -10,7 +10,7 @@ import { prepareDiagram } from './lib/prepare-diagram.ts';
 import { getControls, getState, getVariants, buildDiagramViews } from '@cvolo/visuals';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const guide = new URL('../src/content/main/en/authoring/03-visuals/', import.meta.url);
+const guide = new URL('./fixtures/visuals/', import.meta.url);
 const args = process.argv.slice(2);
 if (args.length && (args.length !== 2 || args[0] !== '--baseline')) {
   throw new Error('Usage: npm run visuals:benchmark -- [--baseline /path/to/checkout]');

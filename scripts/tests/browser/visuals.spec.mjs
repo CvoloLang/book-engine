@@ -494,7 +494,7 @@ test('embedded images fit, inspect and decode in both portable formats offline',
   await forest.press('Enter');
   await expect(forest).toHaveAttribute('aria-pressed','true');
 
-  const markdown = await readFile(join(root,'src/content/main/en/authoring/03-visuals/3-19-embedded-images.md'),'utf8');
+  const markdown = await readFile(join(root,'scripts/fixtures/content/main/en/authoring/03-visuals/3-19-embedded-images.md'),'utf8');
   const authored = markdown.match(/\x60\x60\x60diagram\n([\s\S]*?)\n\x60\x60\x60/)[1];
   const temp = await mkdtemp(join(tmpdir(),'visuals-images-'));
   try {

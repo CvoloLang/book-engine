@@ -5,7 +5,7 @@ import { extractVisualBlocks } from '../../lib/visual-fences.ts';
 import { applyAction, evaluateExpression, getActions, getControls, getState, getVariants, isActionEnabled, renderDiagramSvg, renderDiagramView } from '@cvolo/visuals';
 
 async function examples(locale) {
-  const url = new URL('../../../src/content/main/' + locale + '/authoring/03-visuals/3-14-algorithm-traces.md', import.meta.url);
+  const url = new URL('../../fixtures/content/main/' + locale + '/authoring/03-visuals/3-14-algorithm-traces.md', import.meta.url);
   const blocks = extractVisualBlocks(await readFile(url, 'utf8')).filter(block => block.kind === 'diagram');
   assert.equal(blocks.length, 4);
   return blocks.map(block => block.source);
