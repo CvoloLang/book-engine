@@ -342,3 +342,21 @@ test('documentation opens the authored CVIS in Playground', async ({ page }) => 
   await expect.poll(() => sourceEditor(page).inputValue()).toBe(original);
   await expect(page.locator('[data-playground-preview]')).toContainText('Independent copies');
 });
+
+
+test('project-defined locale reaches the playground and diagram toolbar', async ({ page }) => {
+  await page.goto('/visuals/?lang=de');
+  const language = page.locator('select.workspace-select').filter({ has: page.locator('option[value="de"]') });
+  await expect(language).toHaveValue('de');
+  await expect(page.locator('h1')).toHaveText('Diagrammeditor');
+  await expect(page.locator('[data-playground-status]')).toContainText('Valid diagram', { timeout: 30000 });
+  const preview = page.locator('[data-playground-preview]');
+  await expect(preview.locator('.book-diagram-menu summary')).toHaveAttribute('aria-label', 'Diagrammaktionen');
+  await preview.locator('.book-diagram-menu summary').click();
+  await expect(preview.locator('[data-diagram-open-source]')).toHaveText('Quelltext');
+  await language.selectOption('ru');
+  await expect(page.locator('h1')).toHaveText('Редактор схем');
+  await expect(preview.locator('.book-diagram-menu summary')).toHaveAttribute('aria-label', 'Действия со схемой');
+  await language.selectOption('en');
+  await expect(page.locator('h1')).toHaveText('Visuals Playground');
+});
