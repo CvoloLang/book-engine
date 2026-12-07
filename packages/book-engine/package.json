@@ -1,6 +1,6 @@
 {
   "name": "@cvolo/book-engine",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Versioned Book web host distribution",
   "type": "module",
   "bin": {

@@ -52,3 +52,7 @@ Publish 0.1.0 from a release/v0.1.0 branch in this repository only, after the re
 ## 0.1.1 preview
 
 Includes Visuals/CVIS 0.2.3, project-owned interface dictionaries, localized diagram controls and explicit opt-out from complete article translation coverage. CI 47877410742 passed the full browser matrix, checks, template and managed Windows jobs. Existing security and manual acceptance limitations remain; publish only after the versioned release workflow succeeds.
+
+## 0.1.2 preview
+
+Updates Visuals and CVIS to 0.3.0, including shared state, dynamic connections, numeric control steps and editor projections. Release checks and existing manual acceptance requirements remain in force.
